@@ -35,6 +35,29 @@ MIMaterialEvents.addMaterials((event) => {
             .defaultRecipes();
     });
 
+    event.createMaterial(
+        'Enriched Netherite',
+        'enriched_netherite',
+        0x31292a,
+        (builder) => {
+            builder
+                .hardness('very_hard')
+                .materialSet('metallic')
+                .addParts(
+                    'ingot',
+                    'hot_ingot',
+                    'nugget',
+                    'dust',
+                    'tiny_dust',
+                    'rod',
+                    'gear',
+                    'ring',
+                    'plate',
+                    'bolt'
+                );
+        }
+    );
+
     event.createMaterial('Desh', 'desh', 0xe9ba5d, (builder) => {
         builder
             .hardness('average')
@@ -473,18 +496,27 @@ MIMaterialEvents.modifyMaterial('silver', (event) => {
         veins_per_chunk: 4,
         max_y: 24,
         min_xp: 0,
-        max_xp: 0
+        max_xp: 0,
     });
 });
 
 MIMaterialEvents.modifyMaterial('quartz', (event) => {
-    event.builder.ore({ generate: false, ore_set: 'quartz', min_xp: 2, max_xp: 5  }, 'minecraft:deepslate');
+    event.builder.ore(
+        { generate: false, ore_set: 'quartz', min_xp: 2, max_xp: 5 },
+        'minecraft:deepslate'
+    );
 });
 
 MIMaterialEvents.modifyMaterial('platinum', (event) => {
-    event.builder.ore({ generate: false, ore_set: 'gold' }, 'minecraft:deepslate');
+    event.builder.ore(
+        { generate: false, ore_set: 'gold' },
+        'minecraft:deepslate'
+    );
 });
 
 MIMaterialEvents.modifyMaterial('titanium', (event) => {
-    event.builder.ore({ generate: false, ore_set: 'copper' }, 'minecraft:deepslate');
+    event.builder.ore(
+        { generate: false, ore_set: 'copper' },
+        'minecraft:deepslate'
+    );
 });
